@@ -452,7 +452,31 @@ h1, h2, h3 { font-family: 'Syne', sans-serif; }
   transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(201,168,76,0.1);
 }
-.card-icon { font-size: 1.5rem; margin-bottom: 12px; }
+.card-icon {
+  background-size:  20px;
+  background-repeat: no-repeat;
+}
+
+.um {
+  background-image: url("BOLT.png");
+  filter: invert(1);
+}
+
+.dois {
+  background-image: url("lupa.png");
+  filter: invert(1);
+}
+
+.tres{
+  background-image: url("shield.png");
+  filter: invert(1);
+}
+.quatro{
+  background-image: url("data.png");
+  filter: invert(1);
+  background-size: 28px;
+}
+
 .sobre-card h3 {
   font-family: 'Syne', sans-serif;
   font-size: 1rem; font-weight: 700;
