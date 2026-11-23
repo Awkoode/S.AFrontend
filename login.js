@@ -1,39 +1,45 @@
-const tabs       = document.querySelectorAll('.tab');
+/* Autenticação (interface). A validação roda no navegador; o envio é simulado
+   até a API de autenticação (JWT) estar integrada. */
+
+const tabs = document.querySelectorAll('.tab');
 const tabsWrapper = document.getElementById('authTabs');
-const formLogin  = document.getElementById('formLogin');
-const formCad    = document.getElementById('formCadastro');
+const formLogin = document.getElementById('formLogin');
+const formCad = document.getElementById('formCadastro');
 const successMsg = document.getElementById('successMsg');
+const loginForm = document.getElementById('loginForm');
+const loginBtn = document.getElementById('loginBtn');
+const cadastroForm = document.getElementById('cadastroForm');
+const cadastroBtn = document.getElementById('cadastroBtn');
+const cadSenhaInput = document.getElementById('cadSenha');
+const pwFill = document.getElementById('pwFill');
+const pwLabel = document.getElementById('pwLabel');
 
 function switchTab(target) {
-  tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === target));
+  tabs.forEach((t) => {
+    const ativo = t.dataset.tab === target;
+    t.classList.toggle('active', ativo);
+    t.setAttribute('aria-selected', ativo);
+  });
   tabsWrapper.dataset.active = target;
-
-  if (target === 'login') {
-    formLogin.classList.remove('hidden');
-    formCad.classList.add('hidden');
-  } else {
-    formCad.classList.remove('hidden');
-    formLogin.classList.add('hidden');
-  }
+  formLogin.classList.toggle('hidden', target !== 'login');
+  formCad.classList.toggle('hidden', target !== 'cadastro');
   successMsg.classList.add('hidden');
   clearAllErrors();
 }
 
-tabs.forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-
-document.querySelectorAll('.link-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.switch));
-});
-
+tabs.forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
+document.querySelectorAll('.link-btn').forEach((btn) =>
+  btn.addEventListener('click', () => switchTab(btn.dataset.switch)));
 if (window.location.hash === '#cadastro') switchTab('cadastro');
 
-document.querySelectorAll('.toggle-pw').forEach(btn => {
+document.querySelectorAll('.toggle-pw').forEach((btn) => {
   btn.addEventListener('click', () => {
     const input = document.getElementById(btn.dataset.target);
-    const isText = input.type === 'text';
-    input.type = isText ? 'password' : 'text';
-    btn.querySelector('.eye-show').classList.toggle('hidden', !isText);
-    btn.querySelector('.eye-hide').classList.toggle('hidden', isText);
+    const mostrando = input.type === 'text';
+    input.type = mostrando ? 'password' : 'text';
+    btn.setAttribute('aria-label', mostrando ? 'Mostrar senha' : 'Ocultar senha');
+    btn.querySelector('.eye-show').classList.toggle('hidden', !mostrando);
+    btn.querySelector('.eye-hide').classList.toggle('hidden', mostrando);
   });
 });
 
@@ -46,43 +52,42 @@ function clearError(fieldId) {
   if (el) el.textContent = '';
 }
 function clearAllErrors() {
-  document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
-  document.querySelectorAll('input').forEach(el => {
-    el.classList.remove('error', 'success');
-  });
+  document.querySelectorAll('.field-error').forEach((el) => (el.textContent = ''));
+  document.querySelectorAll('.input').forEach((el) => el.classList.remove('is-invalid', 'is-valid'));
 }
-
+function setInputState(input, valid) {
+  input.classList.toggle('is-invalid', !valid);
+  input.classList.toggle('is-valid', valid);
+}
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
-
-function setInputState(input, valid) {
-  input.classList.toggle('error', !valid);
-  input.classList.toggle('success', valid);
+function setLoading(btn, loading) {
+  btn.disabled = loading;
+  btn.querySelector('.btn-text').classList.toggle('hidden', loading);
+  btn.querySelector('.btn-loader').classList.toggle('hidden', !loading);
+}
+function fakeDelay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-const cadSenhaInput = document.getElementById('cadSenha');
-const pwFill        = document.getElementById('pwFill');
-const pwLabel       = document.getElementById('pwLabel');
-
+/* Força da senha */
 const strengthLevels = [
   { pct: 0,   color: 'var(--red)',    label: 'Muito fraca' },
   { pct: 25,  color: 'var(--red)',    label: 'Fraca' },
-  { pct: 50,  color: 'var(--orange)', label: 'Razoável' },
-  { pct: 75,  color: 'var(--gold)',   label: 'Boa' },
+  { pct: 50,  color: 'var(--amber)',  label: 'Razoável' },
+  { pct: 75,  color: 'var(--lav-500)',   label: 'Boa' },
   { pct: 100, color: 'var(--green)',  label: 'Forte' },
 ];
-
 function calcStrength(pw) {
   let score = 0;
-  if (pw.length >= 8)  score++;
+  if (pw.length >= 8) score++;
   if (pw.length >= 12) score++;
   if (/[A-Z]/.test(pw)) score++;
   if (/[0-9]/.test(pw)) score++;
   if (/[^A-Za-z0-9]/.test(pw)) score++;
   return Math.min(score, 4);
 }
-
 if (cadSenhaInput) {
   cadSenhaInput.addEventListener('input', () => {
     const pw = cadSenhaInput.value;
@@ -91,17 +96,14 @@ if (cadSenhaInput) {
       pwLabel.textContent = 'Força da senha';
       return;
     }
-    const idx = calcStrength(pw);
-    const level = strengthLevels[idx];
-    pwFill.style.width   = level.pct + '%';
+    const level = strengthLevels[calcStrength(pw)];
+    pwFill.style.width = level.pct + '%';
     pwFill.style.background = level.color;
-    pwLabel.textContent  = level.label;
+    pwLabel.textContent = level.label;
   });
 }
 
-const loginForm = document.getElementById('loginForm');
-const loginBtn  = document.getElementById('loginBtn');
-
+/* Login */
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearAllErrors();
@@ -119,7 +121,7 @@ loginForm.addEventListener('submit', async (e) => {
   }
 
   if (!senha || senha.length < 6) {
-    showError('loginSenhaErr', 'Senha deve ter pelo menos 6 caracteres.');
+    showError('loginSenhaErr', 'A senha deve ter pelo menos 6 caracteres.');
     setInputState(loginForm.senha, false);
     valid = false;
   } else {
@@ -129,24 +131,21 @@ loginForm.addEventListener('submit', async (e) => {
   if (!valid) return;
 
   setLoading(loginBtn, true);
-  await fakeDelay(1800);
-  setLoading(loginBtn, false);
-
-  alert(`✓ Login simulado!\nE-mail: ${email}\n\n(Integração com backend pendente)`);
+  await fakeDelay(1200);
+  sessionStorage.setItem('ff_email', email); // demo: a sessão real virá do JWT da API
+  window.location.href = 'dashboard.html';
 });
 
-const cadastroForm = document.getElementById('cadastroForm');
-const cadastroBtn  = document.getElementById('cadastroBtn');
-
+/* Cadastro */
 cadastroForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearAllErrors();
 
-  const nome    = cadastroForm.nome.value.trim();
-  const email   = cadastroForm.email.value.trim();
-  const senha   = cadastroForm.senha.value;
-  const conf    = cadastroForm.senha_conf.value;
-  const terms   = document.getElementById('acceptTerms').checked;
+  const nome = cadastroForm.nome.value.trim();
+  const email = cadastroForm.email.value.trim();
+  const senha = cadastroForm.senha.value;
+  const conf = cadastroForm.senha_conf.value;
+  const terms = document.getElementById('acceptTerms').checked;
   let valid = true;
 
   if (!nome) {
@@ -166,11 +165,11 @@ cadastroForm.addEventListener('submit', async (e) => {
   }
 
   if (!senha || senha.length < 8) {
-    showError('cadSenhaErr', 'Senha deve ter pelo menos 8 caracteres.');
-    setInputState(document.getElementById('cadSenha'), false);
+    showError('cadSenhaErr', 'A senha deve ter pelo menos 8 caracteres.');
+    setInputState(cadSenhaInput, false);
     valid = false;
   } else {
-    setInputState(document.getElementById('cadSenha'), true);
+    setInputState(cadSenhaInput, true);
   }
 
   if (senha !== conf) {
@@ -182,14 +181,14 @@ cadastroForm.addEventListener('submit', async (e) => {
   }
 
   if (!terms) {
-    showError('termsErr', 'Você deve aceitar os termos para continuar.');
+    showError('termsErr', 'Você precisa aceitar os termos para continuar.');
     valid = false;
   }
 
   if (!valid) return;
 
   setLoading(cadastroBtn, true);
-  await fakeDelay(2000);
+  await fakeDelay(1600);
   setLoading(cadastroBtn, false);
 
   formCad.classList.add('hidden');
@@ -201,53 +200,27 @@ document.getElementById('goLogin').addEventListener('click', () => {
   switchTab('login');
 });
 
-const forgotLink = document.getElementById('forgotLink');
-if (forgotLink) {
-  forgotLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    const email = loginForm.email.value.trim();
-    if (!email || !validateEmail(email)) {
-      showError('loginEmailErr', 'Preencha seu e-mail para recuperar a senha.');
-      setInputState(loginForm.email, false);
-    } else {
-      alert(`📧 Link de recuperação enviado para:\n${email}\n\n(Integração com backend pendente)`);
-    }
-  });
-}
-
-function setLoading(btn, loading) {
-  btn.disabled = loading;
-  btn.querySelector('.btn-text').classList.toggle('hidden', loading);
-  btn.querySelector('.btn-loader').classList.toggle('hidden', !loading);
-}
-
-function fakeDelay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-document.querySelectorAll('input[type="email"]').forEach(input => {
+/* Ao sair do campo, valida o e-mail */
+document.querySelectorAll('input[type="email"]').forEach((input) => {
   input.addEventListener('blur', () => {
-    if (input.value && !validateEmail(input.value)) {
-      setInputState(input, false);
-      const errId = input.id === 'loginEmail' ? 'loginEmailErr' : 'cadEmailErr';
-      showError(errId, 'E-mail inválido.');
-    } else if (input.value) {
-      setInputState(input, true);
-    }
+    if (!input.value) return;
+    const ok = validateEmail(input.value);
+    setInputState(input, ok);
+    const errId = input.id === 'loginEmail' ? 'loginEmailErr' : 'cadEmailErr';
+    showError(errId, ok ? '' : 'E-mail inválido.');
   });
 });
 
-document.querySelectorAll('input[type="password"]').forEach(input => {
-  input.addEventListener('input', () => {
-    if (input.id === 'cadSenhaConf') {
-      const senha = document.getElementById('cadSenha')?.value;
-      if (input.value && input.value !== senha) {
-        setInputState(input, false);
-        showError('cadSenhaConfErr', 'As senhas não coincidem.');
-      } else if (input.value) {
-        setInputState(input, true);
-        clearError('cadSenhaConfErr');
-      }
-    }
-  });
-}); 
+/* Confirmação de senha em tempo real */
+document.getElementById('cadSenhaConf').addEventListener('input', (e) => {
+  const conf = e.target.value;
+  const senha = cadSenhaInput.value;
+  if (!conf) {
+    e.target.classList.remove('is-invalid', 'is-valid');
+    clearError('cadSenhaConfErr');
+    return;
+  }
+  const ok = conf === senha;
+  setInputState(e.target, ok);
+  showError('cadSenhaConfErr', ok ? '' : 'As senhas não coincidem.');
+});

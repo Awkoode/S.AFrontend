@@ -3,144 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinTech Flow – Tesouraria Inteligente</title>
-  <link rel="stylesheet" href="index.css" />
+  <title>FinTech Flow · Tesouraria inteligente</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="index.css" />
 </head>
 <body>
 
-  <!-- NOISE OVERLAY -->
-  <div class="noise"></div>
+  <!-- ===== ABERTURA CINEMATOGRÁFICA =====
+       A sequência de 475 frames é controlada pelo scroll (ver index.js).
+       Ao final, o título e as ações entram pela esquerda. -->
+  <section class="intro" id="intro" aria-label="Abertura FinTech Flow">
+    <div class="intro-pin" id="introPin">
+      <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+      <div class="intro-scrim" id="introScrim" aria-hidden="true"></div>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="logo">
-        <span class="logo-icon">◈</span>
-        <span class="logo-text">FinTech<em>Flow</em></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#sobre">Sobre</a>
-        <a href="#funcionalidades">Funcionalidades</a>
-        <a href="#seguranca">Segurança</a>
-      </nav>
-      <div class="nav-cta">
-        <a href="login.html" class="btn-ghost">Entrar</a>
-        <a href="login.html#cadastro" class="btn-primary">Começar grátis</a>
+      <div class="intro-loader" id="introLoader" role="status" aria-live="polite">
+        <span class="intro-loader-mark" aria-hidden="true">◈</span>
+        <p class="intro-loader-label">Preparando a experiência</p>
+        <div class="intro-loader-bar"><span id="introLoaderFill"></span></div>
+        <span class="intro-loader-pct" id="introLoaderPct">0%</span>
       </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+
+      <div class="intro-cue" id="introCue" aria-hidden="true">
+        <span>Role para abrir</span>
+        <i></i>
+      </div>
+
+      <div class="intro-reveal" id="introReveal">
+        <div class="intro-reveal-inner" id="introRevealInner">
+          <p class="intro-kicker" data-rv="1">Tesouraria inteligente</p>
+          <h1 class="intro-title" data-rv="2">FinTech<span>Flow</span></h1>
+          <p class="intro-sub" data-rv="3">
+            Controle financeiro com precisão bancária. Entradas, saídas e recebíveis
+            com rastreabilidade total e saldo em tempo real.
+          </p>
+          <div class="intro-actions" data-rv="4">
+            <a href="login.html" class="btn-hero">Entrar</a>
+            <a href="login.html#cadastro" class="btn-hero-ghost">Criar conta grátis</a>
+          </div>
+          <p class="intro-hint" data-rv="5">Continue rolando para explorar <span>↓</span></p>
+        </div>
+      </div>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#sobre">Sobre</a>
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#seguranca">Segurança</a>
-      <a href="login.html" class="btn-ghost">Entrar</a>
-      <a href="login.html#cadastro" class="btn-primary">Começar grátis</a>
-    </div>
-  </header>
+  </section>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="hero">
-    <div class="hero-grid-lines"></div>
-    <div class="hero-orb orb-1"></div>
-    <div class="hero-orb orb-2"></div>
-
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Plataforma de Tesouraria Integrada
-      </div>
-      <h1 class="hero-title">
-        Controle financeiro<br />
-        com <span class="highlight">precisão bancária</span>
-      </h1>
-      <p class="hero-subtitle">
-        O FinTech Flow foi construído para empresas que não toleram erros.
-        Gerencie entradas, saídas e fluxo de caixa com rastreabilidade total
-        e segurança de nível institucional.
-      </p>
-      <div class="hero-actions">
-        <a href="login.html#cadastro" class="btn-primary btn-large">
-          Criar conta gratuita
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="#funcionalidades" class="btn-outline btn-large">Ver funcionalidades</a>
-      </div>
-      <div class="hero-stats">
+  <!-- ===== FAIXA DE NÚMEROS ===== -->
+  <section class="stats-section" aria-label="Indicadores da plataforma">
+    <div class="container">
+      <div class="stats-band">
         <div class="stat">
-          <span class="stat-number" data-target="99.9">0</span><span>%</span>
+          <span class="stat-value"><span class="stat-number" data-target="99.9">0</span>%</span>
           <span class="stat-label">Uptime garantido</span>
         </div>
-        <div class="stat-divider"></div>
         <div class="stat">
-          <span class="stat-number" data-target="0">0</span><span>%</span>
+          <span class="stat-value"><span class="stat-number" data-target="0">0</span>%</span>
           <span class="stat-label">Perda de registros</span>
         </div>
-        <div class="stat-divider"></div>
         <div class="stat">
-          <span class="stat-number" data-target="100">0</span><span>%</span>
+          <span class="stat-value"><span class="stat-number" data-target="100">0</span>%</span>
           <span class="stat-label">Auditável</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="dashboard-mockup">
-        <div class="mockup-header">
-          <div class="mockup-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="mockup-title">Dashboard – SafeCash</span>
-        </div>
-        <div class="mockup-body">
-          <div class="mockup-saldo">
-            <span class="saldo-label">Saldo Total</span>
-            <span class="saldo-valor">R$ 48.320,00</span>
-            <span class="saldo-change positive">▲ 12,4% este mês</span>
-          </div>
-          <div class="mockup-bars">
-            <div class="bar-group">
-              <div class="bar entrada" style="--h:65%"><span>Jan</span></div>
-              <div class="bar saida" style="--h:40%"></div>
-            </div>
-            <div class="bar-group">
-              <div class="bar entrada" style="--h:80%"><span>Fev</span></div>
-              <div class="bar saida" style="--h:55%"></div>
-            </div>
-            <div class="bar-group">
-              <div class="bar entrada" style="--h:70%"><span>Mar</span></div>
-              <div class="bar saida" style="--h:30%"></div>
-            </div>
-            <div class="bar-group">
-              <div class="bar entrada" style="--h:90%"><span>Abr</span></div>
-              <div class="bar saida" style="--h:60%"></div>
-            </div>
-            <div class="bar-group">
-              <div class="bar entrada" style="--h:85%"><span>Mai</span></div>
-              <div class="bar saida" style="--h:45%"></div>
-            </div>
-          </div>
-          <div class="mockup-transactions">
-            <div class="tx tx-in">
-              <span class="tx-icon">↑</span>
-              <span class="tx-desc">Antecipação #4821</span>
-              <span class="tx-val green">+R$ 5.000</span>
-            </div>
-            <div class="tx tx-out">
-              <span class="tx-icon">↓</span>
-              <span class="tx-desc">Pgto. Aluguel</span>
-              <span class="tx-val red">-R$ 2.000</span>
-            </div>
-            <div class="tx tx-in">
-              <span class="tx-icon">↑</span>
-              <span class="tx-desc">Recebível #3310</span>
-              <span class="tx-val green">+R$ 8.750</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -149,7 +73,7 @@
   <!-- ===== SOBRE ===== -->
   <section class="sobre" id="sobre">
     <div class="container">
-      <div class="section-tag">Sobre o projeto</div>
+      <p class="section-tag">Sobre o projeto</p>
       <h2 class="section-title">Nasceu da necessidade<br />de uma startup real</h2>
       <div class="sobre-grid">
         <div class="sobre-text">
@@ -163,26 +87,26 @@
             <strong>Node.js + React</strong>, projetada para que pequenas empresas gerenciem
             seu fluxo de caixa com a mesma precisão de um banco.
           </p>
-          <a href="login.html#cadastro" class="btn-primary">Fazer parte da solução →</a>
+          <a href="login.html#cadastro" class="btn btn-primary btn-lg">Fazer parte da solução</a>
         </div>
         <div class="sobre-cards">
           <div class="sobre-card">
-            <div class="card-icon um">.</div>
+            <div class="card-icon um">✓</div>
             <h3>Sem duplicidade</h3>
             <p>Validações rigorosas impedem lançamentos duplicados em qualquer camada do sistema.</p>
           </div>
           <div class="sobre-card">
-            <div class="card-icon dois">,</div>
+            <div class="card-icon dois">◷</div>
             <h3>Trilha de auditoria</h3>
             <p>Todo registro mantém histórico de criação e alteração com identificação do responsável.</p>
           </div>
           <div class="sobre-card">
-            <div class="card-icon tres">.</div>
-            <h3>Soft Delete</h3>
+            <div class="card-icon tres">⊘</div>
+            <h3>Soft delete</h3>
             <p>Nenhum dado é apagado fisicamente. A rastreabilidade total é garantida por arquitetura.</p>
           </div>
           <div class="sobre-card">
-            <div class="card-icon quatro">.</div>
+            <div class="card-icon quatro">↻</div>
             <h3>Saldo em tempo real</h3>
             <p>O dashboard atualiza automaticamente a cada transação registrada.</p>
           </div>
@@ -194,48 +118,48 @@
   <!-- ===== FUNCIONALIDADES ===== -->
   <section class="features" id="funcionalidades">
     <div class="container">
-      <div class="section-tag">Funcionalidades</div>
+      <p class="section-tag">Funcionalidades</p>
       <h2 class="section-title">Tudo que você precisa<br />em um só lugar</h2>
       <div class="features-list">
-        <div class="feature-item" data-index="01">
+        <div class="feature-item">
           <div class="feature-num">01</div>
           <div class="feature-body">
-            <h3>CRUD Inteligente de Transações</h3>
+            <h3>CRUD inteligente de transações</h3>
             <p>Crie, edite, liste e arquive transações com validação em todas as camadas. Valores negativos são bloqueados automaticamente pela API.</p>
           </div>
-          <div class="feature-tag">Core</div>
+          <span class="feature-tag">Core</span>
         </div>
-        <div class="feature-item" data-index="02">
+        <div class="feature-item">
           <div class="feature-num">02</div>
           <div class="feature-body">
-            <h3>Dashboard com Saldo Automático</h3>
+            <h3>Dashboard com saldo automático</h3>
             <p>Visualize entradas, saídas e saldo consolidado em tempo real. Gráficos por período com histórico mensal.</p>
           </div>
-          <div class="feature-tag">UX</div>
+          <span class="feature-tag">UX</span>
         </div>
-        <div class="feature-item" data-index="03">
+        <div class="feature-item">
           <div class="feature-num">03</div>
           <div class="feature-body">
-            <h3>API REST Documentada</h3>
+            <h3>API REST documentada</h3>
             <p>Endpoints para listar, criar, editar e excluir (soft delete) transações. Documentação completa no README do repositório.</p>
           </div>
-          <div class="feature-tag">API</div>
+          <span class="feature-tag">API</span>
         </div>
-        <div class="feature-item" data-index="04">
+        <div class="feature-item">
           <div class="feature-num">04</div>
           <div class="feature-body">
-            <h3>Banco de Dados Relacional</h3>
+            <h3>Banco de dados relacional</h3>
             <p>Estrutura que suporta rastreabilidade completa: quem criou, quando alterou e qual o status atual de cada registro.</p>
           </div>
-          <div class="feature-tag">Data</div>
+          <span class="feature-tag">Data</span>
         </div>
-        <div class="feature-item" data-index="05">
+        <div class="feature-item">
           <div class="feature-num">05</div>
           <div class="feature-body">
-            <h3>Interface Responsiva Web/Mobile</h3>
-            <p>Acesse de qualquer dispositivo. O layout adapta-se perfeitamente para desktop, tablet e smartphone.</p>
+            <h3>Interface responsiva web e mobile</h3>
+            <p>Acesse de qualquer dispositivo. O layout se adapta a desktop, tablet e smartphone.</p>
           </div>
-          <div class="feature-tag">UI</div>
+          <span class="feature-tag">UI</span>
         </div>
       </div>
     </div>
@@ -243,19 +167,19 @@
 
   <!-- ===== SEGURANÇA ===== -->
   <section class="seguranca" id="seguranca">
-    <div class="seg-bg"></div>
+    <div class="seg-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="seg-inner">
         <div class="seg-text">
-          <div class="section-tag light">Segurança</div>
+          <p class="section-tag light">Segurança</p>
           <h2 class="section-title light">Construído para não falhar</h2>
-          <p>No mercado financeiro, um bug não é apenas um inconveniente — pode significar prejuízos milionários. O FinTech Flow foi arquitetado com múltiplas camadas de proteção.</p>
+          <p>No mercado financeiro, um bug não é apenas um inconveniente: pode significar prejuízos milionários. O FinTech Flow foi arquitetado com múltiplas camadas de proteção.</p>
           <ul class="seg-list">
-            <li><span>◈</span> Validação de schema em todas as rotas da API</li>
-            <li><span>◈</span> Bloqueio de valores absolutos negativos</li>
-            <li><span>◈</span> Exclusão lógica (Soft Delete) obrigatória</li>
-            <li><span>◈</span> Rastreabilidade de autoria por registro</li>
-            <li><span>◈</span> Controle de versão com Git e histórico de merges</li>
+            <li><span>✓</span> Validação de schema em todas as rotas da API</li>
+            <li><span>✓</span> Bloqueio de valores absolutos negativos</li>
+            <li><span>✓</span> Exclusão lógica (soft delete) obrigatória</li>
+            <li><span>✓</span> Rastreabilidade de autoria por registro</li>
+            <li><span>✓</span> Controle de versão com Git e histórico de merges</li>
           </ul>
         </div>
         <div class="seg-visual">
@@ -280,8 +204,8 @@
         <h2>Pronto para começar?</h2>
         <p>Crie sua conta gratuitamente e experimente a tesouraria inteligente que sua empresa merece.</p>
         <div class="cta-actions">
-          <a href="login.html#cadastro" class="btn-primary btn-large">Criar conta agora</a>
-          <a href="login.html" class="btn-ghost btn-large">Já tenho conta</a>
+          <a href="login.html#cadastro" class="btn btn-primary btn-lg">Criar conta agora</a>
+          <a href="login.html" class="btn btn-ghost btn-lg">Já tenho conta</a>
         </div>
       </div>
     </div>
@@ -292,11 +216,11 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a href="#" class="logo">
+          <a href="index.html" class="logo">
             <span class="logo-icon">◈</span>
             <span class="logo-text">FinTech<em>Flow</em></span>
           </a>
-          <p>Sistema de Tesouraria Integrada para empresas que não abrem mão de precisão.</p>
+          <p>Sistema de tesouraria integrada para empresas que não abrem mão de precisão.</p>
         </div>
         <div class="footer-links">
           <span>Produto</span>
@@ -308,11 +232,12 @@
           <span>Conta</span>
           <a href="login.html">Login</a>
           <a href="login.html#cadastro">Cadastro</a>
+          <a href="termos.html">Termos e privacidade</a>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2025 FinTech Flow · SafeCash · Todos os direitos reservados</p>
-        <p>Desenvolvido com Node.js + React · Projeto Acadêmico – Prof. Willer Barros</p>
+        <p>Desenvolvido com Node.js + React · Projeto acadêmico, Prof. Willer Barros</p>
       </div>
     </div>
   </footer>
